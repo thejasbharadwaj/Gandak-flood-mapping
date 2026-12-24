@@ -1,5 +1,7 @@
 # Gandak flood mapping: West Champaran, Bihar (29 September 2026)
+
 ![Final flood map, 29 September 2026](figures/flood_map.png)
+
 
 Mapping the September 2026 Gandak flood with **Sentinel-1 radar**, simple statistical rules, a **random forest**, and **stratified validation**. It also estimates the area, the flooded cropland and the number of people exposed, each with an honest range.
 
@@ -62,7 +64,9 @@ Sentinel-1 (before, flood day, 8-year history)
 ```
 
 **Why radar:** there were clouds on the flood day, and radar sees through them. Calm water reflects the signal away from the satellite, so flooded land turns **dark**.
+
 ![Zoom on the Gandak: red = new flood, black = river already water before](figures/flood_zoom.png)
+
 
 **The two rules:**
 
@@ -130,6 +134,9 @@ Scored on whole 5 km squares the model never saw in training:
 
 - **Split size:** random 92.1 → 5 km 91.8 → 10 km 90.1 (sd 3.3) → 20 km 87.2 (sd 9.0). Larger blocks are harder and much less stable: with another fold seed, 10 km once gave 83.1 (sd 17.7). 5 km is a fair middle.
 - **Inputs (permutation importance, drop in F1):** VH flood day 13.6, VV flood day 10.4, dVV 6.7, dVH 4.0; each z-score 0.1. Dropping zVV keeps F1 at 91.8; change-only inputs drop it to 82.1, flood-day-only to 89.2.
+- 
+![Input importance](figures/importance.png)
+
 - **Missed flood** (184 false negatives) looks like dry land in the radar (dVV +0.35 dB). This is a **limit of the data**, not of the model.
 
 The rule is very precise but misses most of the flood. The models find about twice as much with almost no loss of precision. I picked the random forest: tied best F1 with gradient boosting, about as stable across folds (sd 1.1 vs 0.8), and built into GEE.
@@ -160,6 +167,9 @@ $$\hat A = \sum_g A_g\,\hat p_g, \qquad SE = \sqrt{\sum_g A_g^2\,\frac{\hat p_g(
 | 3 Dry | 2,774.1 | 2 / 51 | 1.1–13.2% |
 
 **Area: 808 ± 270 km²** (bootstrap 561–1,092). Most of the uncertainty comes from the big near zone. A simulation showed that adding 100 points there would shrink the range by about 20%.
+
+![Bootstrap range of the flooded area](figures/area_bootstrap.png)
+
 
 ### 7. Impact (GEE STEP 4, Colab B4)
 
