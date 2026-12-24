@@ -1,6 +1,6 @@
 # Gandak flood mapping: West Champaran, Bihar (29 September 2026)
 
-![Final flood map, 29 September 2026](figures/flood_map.png)
+![Final flood map, 29 September 2026](figuresflood_map.png)
 
 
 Mapping the September 2026 Gandak flood with **Sentinel-1 radar**, simple statistical rules, a **random forest**, and **stratified validation**. It also estimates the area, the flooded cropland and the number of people exposed, each with an honest range.
@@ -65,7 +65,7 @@ Sentinel-1 (before, flood day, 8-year history)
 
 **Why radar:** there were clouds on the flood day, and radar sees through them. Calm water reflects the signal away from the satellite, so flooded land turns **dark**.
 
-![Zoom on the Gandak: red = new flood, black = river already water before](figures/flood_zoom.png)
+![Zoom on the Gandak: red = new flood, black = river already water before](figuresflood_zoom.png)
 
 
 **The two rules:**
